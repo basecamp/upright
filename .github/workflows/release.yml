@@ -52,7 +52,7 @@ jobs:
 
       # No bundler cache in the job that builds and publishes: a restored cache
       # would be loaded by the process that builds the gem.
-      - uses: ruby/setup-ruby@14594264cd68ce8a2345dd349bc3d138a4ef85c8 # v1.327.0
+      - uses: ruby/setup-ruby@be3c7df29b3349ec6bcfc6b4792f1cf9f5237d18 # v1.343.0
         with:
           ruby-version: "4.0"
           bundler-cache: false
@@ -60,7 +60,7 @@ jobs:
       - run: bundle install
 
       - name: Build, publish and attest the gem
-        uses: rubygems/release-gem@7f9650160c1a4e7989fdc9855807bdbd421d8b6b # v1.4.1
+        uses: rubygems/release-gem@5c53f5308233b7c0f47411f0471b3faae6fa57b2 # v1.4.2
 
       - name: Create the GitHub Release with the gem attached
         env:
