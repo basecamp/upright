@@ -25,6 +25,15 @@ module Upright::IncidentsHelper
     Time.zone.name
   end
 
+  # The time now in the app's zone. The clock controller rewrites the clock 12- or
+  # 24-hour to match the browser's datetime inputs; the zone stays as the server names it.
+  def clock_now
+    now = Time.current
+    clock = tag.time now.strftime("%H:%M"), datetime: now.iso8601, data: { controller: "clock", clock_time_zone_value: Time.zone.tzinfo.name }
+
+    safe_join [ clock, now.strftime("%Z") ], " "
+  end
+
   def history_when_label(incident)
     if incident.maintenance?
       maintenance_window_description(incident)
