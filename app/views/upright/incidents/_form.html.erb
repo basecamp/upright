@@ -92,7 +92,7 @@
       <%= f.label :starts_at, "Starts (#{time_zone_name})", class: "field__label" %>
       <%= f.datetime_field :starts_at, include_seconds: false, class: "field__input",
             data: { maintenance_window_target: "start", action: "change->maintenance-window#startChanged" } %>
-      <span class="field__hint">It’s <%= Time.current.to_fs(:clock_zone) %> now.</span>
+      <span class="field__hint">It’s <%= clock_now %> now.</span>
     </div>
 
     <div class="field field--maintenance">

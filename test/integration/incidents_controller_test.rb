@@ -152,6 +152,7 @@ class Upright::IncidentsControllerTest < ActionDispatch::IntegrationTest
     assert_select "label[for=incident_starts_at]", text: "Starts (UTC)"
     assert_select "label[for=incident_ends_at]", text: "Ends (UTC)"
     assert_select ".field--starts-at .field__hint", text: "It’s 14:29 UTC now."
+    assert_select ".field--starts-at .field__hint time[datetime='2026-10-09T14:29:00Z'][data-controller=clock][data-clock-time-zone-value='Etc/UTC']"
   end
 
   test "the new form pauses autofill while maintenance is chosen" do
