@@ -13,7 +13,7 @@ jobs:
     permissions:
       contents: read
     env:
-      RUBY_VERSION: ruby-4.0.0
+      RUBY_VERSION: ruby-4.0.10
       RUBOCOP_CACHE_ROOT: tmp/rubocop
     steps:
       - name: Checkout code
@@ -22,7 +22,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@14594264cd68ce8a2345dd349bc3d138a4ef85c8 # v1.327.0
+        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: ${{ env.RUBY_VERSION }}
           bundler-cache: true
@@ -70,9 +70,9 @@ jobs:
           persist-credentials: false
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@14594264cd68ce8a2345dd349bc3d138a4ef85c8 # v1.327.0
+        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
-          ruby-version: ruby-4.0.0
+          ruby-version: ruby-4.0.10
           bundler-cache: true
 
       - name: Run Brakeman security scan
@@ -90,9 +90,9 @@ jobs:
           persist-credentials: false
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@14594264cd68ce8a2345dd349bc3d138a4ef85c8 # v1.327.0
+        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
-          ruby-version: ruby-4.0.0
+          ruby-version: ruby-4.0.10
           bundler-cache: true
 
       - name: Install Playwright
