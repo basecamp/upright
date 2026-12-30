@@ -1,3 +1,4 @@
 [tools]
 ruby = "4"
 node = "lts"
+gitleaks = "8.30.1"

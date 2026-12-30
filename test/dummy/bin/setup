@@ -15,8 +15,10 @@ FileUtils.chdir APP_ROOT do
   puts "== Installing dependencies =="
   system("bundle check") || system!("bundle install")
 
-  puts "\n== Installing workflow linting tools =="
-  %w[actionlint shellcheck zizmor].each do |tool|
+  puts "\n== Installing CI tools =="
+  system! "mise install gitleaks" if system("command -v mise > /dev/null 2>&1")
+
+  %w[actionlint gitleaks shellcheck zizmor].each do |tool|
     next if system("command -v #{tool} > /dev/null 2>&1")
 
     if system("command -v brew > /dev/null 2>&1")
